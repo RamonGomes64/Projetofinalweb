@@ -1,0 +1,75 @@
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background-color: #202936;
+}
+
+.navbar-brand,
+.nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: #ffc107 !important;
+}
+
+.container {
+    margin-top: 30px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card-menu {
+    transition: 0.2s;
+}
+
+.card-menu:hover {
+    transform: translateY(-4px);
+}
+
+h2 {
+    color: #202936;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: #263b55;
+    border-color: #263b55;
+}
+
+.btn-primary:hover {
+    background-color: #172638;
+}
+
+.table {
+    background-color: white;
+}
+
+.form-control,
+.form-select {
+    margin-bottom: 12px;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+}
+
+.login-container .card {
+    padding: 25px;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}
