@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque - Loja de Instrumentos</title>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">🎸 Estoque Musical</a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="/usuarios.html" class="btn btn-outline-warning btn-sm apenas-admin">
+                    Gerenciar Usuários
+                </a>
+                <button id="btn-sair" class="btn btn-danger btn-sm">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Instrumentos em Estoque</h2>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalHistorico" onclick="carregarHistorico()">
+                    Histórico
+                </button>
+                <button class="btn btn-primary apenas-admin" data-bs-toggle="modal" data-bs-target="#modalMovimentacao">
+                    Entrada / Saída
+                </button>
+                <button class="btn btn-success apenas-admin" data-bs-toggle="modal" data-bs-target="#modalNovoInstrumento">
+                    + Novo Instrumento
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-8">
+                <input type="text" id="campo-busca" class="form-control" placeholder="🔍 Buscar por instrumento, marca ou modelo...">
+            </div>
+            <div class="col-md-4">
+                <select id="filtro-categoria" class="form-select">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Instrumento</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Qtd. Atual</th>
+                                <th class="apenas-admin">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-instrumentos">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMovimentacao" tabindex="-1">
+        <div class="modal-dialog">
+            <form id="form-movimentacao" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Movimentação</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Instrumento</label>
+                        <select id="select-instrumento" class="form-select" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipo</label>
+                        <select id="tipo-movimentacao" class="form-select" required>
+                            <option value="entrada">Entrada (+)</option>
+                            <option value="saida">Saída (-)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Quantidade</label>
+                        <input type="number" id="qtd-movimentacao" class="form-control" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Observação</label>
+                        <input type="text" id="obs-movimentacao" class="form-control" placeholder="Ex: Venda balcão / Reposição">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Salvar Movimentação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNovoInstrumento" tabindex="-1">
+        <div class="modal-dialog">
+            <form id="form-novo-instrumento" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cadastrar Instrumento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Nome</label>
+                        <input type="text" id="novo-nome" class="form-control" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Marca</label>
+                            <input type="text" id="novo-marca" class="form-control" required>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Modelo</label>
+                            <input type="text" id="novo-modelo" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descrição</label>
+                        <textarea id="novo-descricao" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Categoria</label>
+                        <select id="novo-categoria" class="form-select" required></select>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Preço (R$)</label>
+                            <input type="number" step="0.01" id="novo-preco" class="form-control" required>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Estoque Inicial</label>
+                            <input type="number" id="novo-qtd" class="form-control" value="0" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Cadastrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalHistorico" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Histórico de Movimentações</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Data / Hora</th>
+                                    <th>Instrumento</th>
+                                    <th>Tipo</th>
+                                    <th>Qtd.</th>
+                                    <th>Usuário</th>
+                                    <th>Observação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-historico">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/estoque.js"></script>
+</body>
+</html>
